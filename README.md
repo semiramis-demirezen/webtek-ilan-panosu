@@ -96,8 +96,10 @@ Import ve export kullanılarak modül yapısı oluşturuldu.
 ### Ek özellik
 Başvurulan ilanların takip edilmesi ve aynı ilana
 tekrar başvuru yapılmasının engellenmesi sağlandı.
-
-## Yapay Zeka Kullanımı
+Başvuru takibi özelliği nedeniyle form.js dosyası da
+ES modülü olarak düzenlendi. Böylece app.js içerisindeki
+başvuru kaydetme fonksiyonunun tekrar yazılmadan
+kullanılması sağlandı.
 
 ## Yapay Zeka Kullanımı
 

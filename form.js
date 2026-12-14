@@ -1,4 +1,5 @@
-import { basvuruKaydet } from "./app.js";
+// ilan bazli basvuru takibi icin app.js dosyasindaki fonksiyonu kullanir
+import { basvuruKaydet } from "./app.js"; 
 
 const form = document.getElementById("basvuru");
 const ileti = document.getElementById("basvuru-ileti");
