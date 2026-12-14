@@ -151,3 +151,37 @@ footer {
 footer p {
     margin: 0;
 }
+
+/* ilan izgarasi */
+#ilanlar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+}
+
+/* ilan kartlari */
+#ilanlar li {
+    background-color: var(--beyaz);
+    border: 1px solid var(--kenarlik);
+    border-radius: 10px;
+    padding: 20px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* tablet ekranlari */
+@media (min-width: 768px) {
+    #ilanlar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* genis ekranlar */
+@media (min-width: 1200px) {
+    #ilanlar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
