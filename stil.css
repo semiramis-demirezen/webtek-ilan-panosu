@@ -185,3 +185,41 @@ footer p {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+/* ilan kartlarinin icerigi */
+.kart h3 {
+    color: var(--ana);
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.kart p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.kart p:first-of-type {
+    font-weight: bold;
+}
+
+.kart:hover {
+    border-color: var(--ana);
+}
+
+/* ilan durumlari */
+#durum {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#durum[data-durum="veri"] {
+    color: var(--ana);
+}
+
+#durum[data-durum="hata"] {
+    color: #b91c1c;
+}
+
+#durum[data-durum="bos"],
+#durum[data-durum="yukleniyor"] {
+    color: #666666;
+}
