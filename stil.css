@@ -1,0 +1,153 @@
+
+:root {
+    --ton: 27;
+    --ana: hsl(var(--ton) 60% 35%);
+    --acik: hsl(var(--ton) 45% 92%);
+    --arka-plan: hsl(var(--ton) 25% 97%);
+    --kenarlik: hsl(var(--ton) 25% 85%);
+    --metin: #302923;
+    --beyaz: #ffffff;
+}
+
+/* genel sayfa ayarlari */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--arka-plan);
+    color: var(--metin);
+    line-height: 1.6;
+}
+
+/* ust bolum */
+header {
+    background-color: var(--beyaz);
+    border-bottom: 1px solid var(--kenarlik);
+    padding: 24px;
+    text-align: center;
+}
+
+h1,
+h2 {
+    color: var(--ana);
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 28px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+/* gezinme baglantilari */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+nav a {
+    color: var(--ana);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ana icerik */
+main {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: var(--beyaz);
+    border: 1px solid var(--kenarlik);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* basvuru formu */
+form {
+    max-width: 650px;
+}
+
+form div {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input:not([type="checkbox"]),
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--kenarlik);
+    border-radius: 6px;
+    background-color: var(--beyaz);
+    color: var(--metin);
+    font: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--ana);
+    outline-offset: 2px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--ana);
+}
+
+input[type="checkbox"] + label {
+    display: inline;
+    font-weight: normal;
+}
+
+/* dugmeler */
+button {
+    background-color: var(--ana);
+    color: var(--beyaz);
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* basvuru durum mesaji */
+#basvuru-ileti {
+    color: var(--ana);
+    font-weight: bold;
+}
+
+/* alt bilgi */
+footer {
+    background-color: var(--acik);
+    border-top: 1px solid var(--kenarlik);
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    margin: 0;
+}
