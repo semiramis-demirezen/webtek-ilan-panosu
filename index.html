@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staj ve İş İlanı Panosu</title>
     <link rel="stylesheet" href="stil.css">
-    <script src="form.js" defer></script>
+    <script type="module" src="form.js"></script>
     <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -21,6 +21,7 @@
         <section id="ilan-bolumu">
             <h2>İlanlar</h2>
             <p id="liste-sayisi">Başvuracaklarım: 0</p>
+            <p id="basvurulan-sayisi">Başvurduklarım: 0</p>
             <div class="filtreler">
                 <div>
                     <label for="alan">Alan</label>
@@ -47,6 +48,12 @@
             <h2>Başvuru</h2>
 
             <form id="basvuru">
+                <div>
+                    <label for="basvuru-ilan">Başvurulacak ilan</label>
+                    <select id="basvuru-ilan" name="basvuru-ilan" required>
+                        <option value="">İlan seçiniz</option>
+                    </select>
+                </div>
                 <div>
                     <label for="ad-soyad">Ad soyad</label>
                     <input type="text" id="ad-soyad" name="ad-soyad" required>

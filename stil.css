@@ -248,3 +248,13 @@ footer p {
     width: 100%;
     cursor: pointer;
 }
+#basvurulan-sayisi {
+    font-weight: bold;
+}
+
+.basvuruldu:disabled {
+    background-color: #39734d;
+    color: white;
+    cursor: default;
+    opacity: 1;
+}

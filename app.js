@@ -12,12 +12,34 @@ let basvuracaklarim = JSON.parse(
   localStorage.getItem("basvuracaklarim") || "[]"
 );
 
-// listedeki ilan sayisini gunceller
+// basvurulan ilanlari tarayicidan okur
+let basvurduklarim = JSON.parse(
+  localStorage.getItem("basvurduklarim") || "[]"
+);
+
+// ilan sayaclarini gunceller
 function sayaciGuncelle() {
   $("#liste-sayisi").textContent =
     `Başvuracaklarım: ${basvuracaklarim.length}`;
-}
 
+  $("#basvurulan-sayisi").textContent =
+    `Başvurduklarım: ${basvurduklarim.length}`;
+}
+// basvuru formundaki ilan seceneklerini olusturur
+function ilanSecenekleriniGuncelle() {
+  const secim = $("#basvuru-ilan");
+
+  secim.replaceChildren(new Option("İlan seçiniz", ""));
+
+  ilanlar.forEach(ilan => {
+    if (!basvurduklarim.includes(ilan.id)) {
+      secim.add(new Option(
+        `${ilan.pozisyon} - ${ilan.firma}`,
+        ilan.id
+      ));
+    }
+  });
+}
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
@@ -46,9 +68,15 @@ function kart(ilan) {
   dugme.type = "button";
   dugme.className = "basvur";
 
-  dugme.textContent = basvuracaklarim.includes(ilan.id)
-    ? "Listemden çıkar"
-    : "Listeme ekle";
+  if (basvurduklarim.includes(ilan.id)) {
+    dugme.textContent = "Başvuruldu";
+    dugme.disabled = true;
+    dugme.classList.add("basvuruldu");
+  } else {
+    dugme.textContent = basvuracaklarim.includes(ilan.id)
+      ? "Listemden çıkar"
+      : "Listeme ekle";
+  }
 
   li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
@@ -83,6 +111,7 @@ async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
     ilanlar = await ilanlariGetir(ADRES);
+    ilanSecenekleriniGuncelle();
     suz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
@@ -110,6 +139,31 @@ $("#ilanlar").addEventListener("click", function (event) {
   sayaciGuncelle();
   suz();
 });
+// basvurulan ilani kaydeder
+export function basvuruKaydet(id) {
+  if (!ilanlar.some(ilan => ilan.id === id)) return false;
+  if (basvurduklarim.includes(id)) return false;
+
+  basvurduklarim.push(id);
+
+  basvuracaklarim = basvuracaklarim.filter(x => x !== id);
+
+  localStorage.setItem(
+    "basvurduklarim",
+    JSON.stringify(basvurduklarim)
+  );
+
+  localStorage.setItem(
+    "basvuracaklarim",
+    JSON.stringify(basvuracaklarim)
+  );
+
+  sayaciGuncelle();
+  ilanSecenekleriniGuncelle();
+  suz();
+
+  return true;
+}
 
 sayaciGuncelle();
 baslat();
