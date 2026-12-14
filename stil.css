@@ -238,3 +238,13 @@ footer p {
 .filtreler select {
     width: 100%;
 }
+#liste-sayisi {
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.basvur {
+    margin-top: 12px;
+    width: 100%;
+    cursor: pointer;
+}
