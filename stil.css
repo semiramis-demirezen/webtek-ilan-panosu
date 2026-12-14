@@ -223,3 +223,18 @@ footer p {
 #durum[data-durum="yukleniyor"] {
     color: #666666;
 }
+.filtreler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.filtreler > div {
+    flex: 1 1 220px;
+}
+
+.filtreler input,
+.filtreler select {
+    width: 100%;
+}
