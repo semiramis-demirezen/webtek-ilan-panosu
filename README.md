@@ -52,6 +52,62 @@ Kullanıcılar ilgilendikleri ilanları listelerine ekleyebilir ve listelerinden
 
 Başvuru işlemleri simülasyondur. Herhangi bir sunucuya başvuru gönderilmez.
 
+## GitHub Pages
+
+https://semiramis-demirezen.github.io/webtek-ilan-panosu/
+
+## Geliştirme Adımları
+
+### Adım 0 - Depo ve yayın
+GitHub deposu oluşturuldu ve ilk HTML sayfası eklendi.
+
+### Adım 1 - Anlamsal HTML
+Header, nav, main, section ve footer kullanılarak
+sayfanın temel yapısı oluşturuldu.
+
+### Adım 2 - Başvuru formu
+Başvuru formu ve HTML5 doğrulama kuralları eklendi.
+Form gönderiminde sayfanın yenilenmesi engellendi.
+
+### Adım 3 - Renk teması
+Öğrenci numarasına uygun renk tonu belirlendi.
+CSS değişkenleri kullanılarak renk teması oluşturuldu.
+
+### Adım 4 - Duyarlı tasarım
+CSS Grid kullanılarak farklı ekran boyutlarına
+uyum sağlayan ilan kartları oluşturuldu.
+
+### Adım 5 - JSON ve Fetch
+JSON dosyasından ilanlar okunarak dinamik kartlar
+oluşturuldu. İki yeni ilan eklendi.
+
+### Adım 6 - Arama ve filtreleme
+İlanların alan, pozisyon ve firma adına göre
+filtrelenmesi sağlandı.
+
+### Adım 7 - Başvuracaklarım
+İlanların listeye eklenmesi ve çıkarılması sağlandı.
+Liste bilgileri LocalStorage ile saklandı.
+
+### Adım 8 - ES modülleri
+Veri getirme işlemleri veri.js dosyasına taşındı.
+Import ve export kullanılarak modül yapısı oluşturuldu.
+
+### Ek özellik
+Başvurulan ilanların takip edilmesi ve aynı ilana
+tekrar başvuru yapılmasının engellenmesi sağlandı.
+
+## Yapay Zeka Kullanımı
+
+## Yapay Zeka Kullanımı
+
+Projenin geliştirilmesi sırasında ChatGPT'den kod
+örnekleri, teknik açıklamalar ve karşılaşılan
+hataların çözümü konusunda destek alınmıştır.
+Kodların projeye uygulanması, düzenlenmesi,
+test edilmesi ve GitHub işlemleri tarafımdan
+gerçekleştirilmiştir.
+
 ## Geliştirici
 
 Semiramis Demirezen
